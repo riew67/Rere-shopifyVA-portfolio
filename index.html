@@ -60,7 +60,7 @@
       border-color: rgba(48, 32, 25, 0.14);
     }
 
-    /* 1. Scroll Reveal Animation (More Pronounced) */
+    /* 1. Scroll Reveal Animation */
     .reveal-section {
       opacity: 0;
       transform: translateY(34px);
@@ -86,7 +86,7 @@
       box-shadow: 0 18px 36px -12px rgba(48, 32, 25, 0.22);
     }
 
-    /* 2. Portrait Mini Animation (Stronger Cinematic Zoom + Offset Frame) */
+    /* 2. Portrait Mini Animation */
     .portrait-reveal {
       opacity: 0;
       transform: scale(0.92) translateY(28px);
@@ -120,7 +120,7 @@
       border-color: rgba(182, 154, 121, 0.85);
     }
 
-    /* 3. Interactive Button Micro-Interactions (Bold Shimmer + Lift + Press) */
+    /* 3. Interactive Button Micro-Interactions */
     .btn-editorial {
       position: relative;
       overflow: hidden;
@@ -474,7 +474,7 @@
 
         <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
-        <!-- Pajangan Screenshot / Galeri Sertifikat -->
+        <!-- Certificate Screenshots Gallery -->
         <div class="mt-16 pt-12 border-t hairline-dark space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -742,7 +742,7 @@
               "Collection & Category Organization"
             ],
             mockupType: "shopify",
-practiceBrands: [
+            practiceBrands: [
               {
                 brandName: "Soleil & Co.",
                 niche: "Skincare • Status: Active",
@@ -828,7 +828,7 @@ practiceBrands: [
             ],
             mockupType: "inventory",
             spreadsheetRows: [
-{ sku: "SOL-SRM-30ML", product: "Radiance Glow Serum (30ml)", category: "Skincare", stock: 25, threshold: 10, status: "In Stock" },
+              { sku: "SOL-SRM-30ML", product: "Radiance Glow Serum (30ml)", category: "Skincare", stock: 25, threshold: 10, status: "In Stock" },
               { sku: "SOL-MST-100ML", product: "Calming Facial Mist (100ml)", category: "Skincare", stock: 3, threshold: 10, status: "Low Stock" },
               { sku: "SOL-MST-50ML", product: "Calming Facial Mist (50ml Travel Size)", category: "Skincare", stock: 0, threshold: 10, status: "Sold Out" },
               { sku: "VA-TEE-BLK-S", product: "Essential Oversized Black Tee (Size S)", category: "Apparel", stock: 12, threshold: 5, status: "In Stock" },
@@ -1102,11 +1102,11 @@ practiceBrands: [
             credentialUrl: ""
           },
           {
-            title: "Effective Cross-Cultural Communication",
-            organization: "MySkill",
-            date: "August 7, 2026",
-            description: "Clear, respectful communication across international and remote client teams with different working styles.",
-            imageUrl: "sertifikat-cross-cultural-comm.png",
+            title: "SEO Essentials with Semrush",
+            organization: "Semrush Academy",
+            date: "December 2026 (Valid until 12.12.2027)",
+            description: "Foundational search engine optimization, keyword research, and on-page structure for clearer product visibility. Certificate ID: 7cb52cb60c (Exam ID-25).",
+            imageUrl: "sertifikat-semrush-seo.png",
             credentialUrl: ""
           }
         ]
@@ -1385,7 +1385,7 @@ practiceBrands: [
             <div class="aspect-[16/10] bg-cream border hairline-dark overflow-hidden relative flex items-center justify-center">
               <img
                 src="${escapeHtml(cert.imageUrl)}"
-                alt="Screenshot Sertifikat — ${escapeHtml(cert.title)}"
+                alt="Certificate Screenshot — ${escapeHtml(cert.title)}"
                 class="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
@@ -1957,7 +1957,6 @@ practiceBrands: [
 
       sections.forEach(sec => navObserver.observe(sec));
 
-      // IntersectionObserver for Sections, Portraits & Staggered Cards
       const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
