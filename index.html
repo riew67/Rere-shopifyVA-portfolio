@@ -719,8 +719,8 @@
             shortDescription: "End-to-end catalog setup for two fictional practice brands (Soleil & Co. and Veloce Atelier), featuring structured titles, keyword-aware descriptions, alt text conventions, tags, SKUs, variants, and collections.",
             tools: ["Shopify", "Notion", "Basic On-Page SEO", "Product Tags & Alt Text", "SKU Structuring"],
             previewImages: [
-              { src: "porto-soleil-store", alt: "Soleil & Co. Shopify Product Page Preview", caption: "Soleil & Co. Storefront" },
-              { src: "porto-veloce-store", alt: "Veloce Atelier Shopify Product Page Preview", caption: "Veloce Atelier Storefront" }
+              { src: "porto-soleil-store.png", alt: "Soleil & Co. Shopify Product Page Preview", caption: "Soleil & Co. Storefront" },
+              { src: "porto-veloce-store.png", alt: "Veloce Atelier Shopify Product Page Preview", caption: "Veloce Atelier Storefront" }
             ],
             notionLinks: [
               {
@@ -817,44 +817,86 @@
             label: "Self-Initiated Practice Project",
             category: "Inventory Operations",
             title: "Product Catalog & Inventory Tracking System",
-            shortDescription: "A structured Notion & spreadsheet inventory tracker monitoring SKU records, real-time stock quantities, reorder thresholds, and stock status indicators.",
-            tools: ["Notion", "Google Sheets", "Data Organization", "SKU Management"],
+            shortDescription: "Structured Google Sheets & Notion inventory trackers for Soleil & Co. (20 SKUs, 432 units, avg $30.53) and Veloce Atelier (20 SKUs, 245 units, avg $57.07) with KPIs, dropdown status, and reorder alerts.",
+            tools: ["Google Sheets", "Notion", "KPI & Reorder Alerts", "SKU Management"],
+            thumbnailFit: "contain",
             previewImages: [
-              { src: "porto-soleil-inventory", alt: "Soleil & Co. Catalog and Inventory Tracker", caption: "Soleil & Co. Inventory Tracker" },
-              { src: "porto-veloce-inventory", alt: "Veloce Atelier Catalog and Inventory Tracker", caption: "Veloce Atelier Inventory Tracker" }
+              {
+                src: "porto-soleil-inventory.png",
+                alt: "Soleil & Co. Product Catalog & Inventory Tracker Spreadsheet",
+                caption: "Soleil & Co. • 20 SKUs | 11 In Stock | 6 Low | 3 Sold Out | 432 Units | Avg $30.53",
+                sheetUrl: "https://docs.google.com/spreadsheets/d/1drfV46OdxFZtK6cqfROVtMNjGHQGWDmkI84GIsaYLGY/edit"
+              },
+              {
+                src: "porto-veloce-inventory.png",
+                alt: "Veloce Atelier Product Catalog & Inventory Tracker Spreadsheet",
+                caption: "Veloce Atelier • 20 SKUs | 12 In Stock | 5 Low | 3 Sold Out | 245 Units | Avg $57.07",
+                sheetUrl: "https://docs.google.com/spreadsheets/d/1luu_vPWUyhBxGIT4FVVumE_Ri2iKQM9CaUakD8P_mXs/edit"
+              }
             ],
             notionLinks: [
               {
-                label: "Product Catalog & Inventory Tracker",
+                label: "Soleil & Co. Sheet (Google Sheets)",
+                url: "https://docs.google.com/spreadsheets/d/1drfV46OdxFZtK6cqfROVtMNjGHQGWDmkI84GIsaYLGY/edit"
+              },
+              {
+                label: "Veloce Atelier Sheet (Google Sheets)",
+                url: "https://docs.google.com/spreadsheets/d/1luu_vPWUyhBxGIT4FVVumE_Ri2iKQM9CaUakD8P_mXs/edit"
+              },
+              {
+                label: "Notion Inventory Hub",
                 url: "https://app.notion.com/p/Product-Catalog-Inventory-Tracker-416c6e19f42e804ba7c6dbfe8b6b5aa2?source=copy_link"
               }
             ],
-            overview: "Designed as a practical back-office tracking system for small Shopify stores, this inventory tracker centralizes product SKUs, category tags, current stock levels, and reorder points so store owners can spot low-stock items before stockouts occur.",
+            overview: "Designed as a practical back-office tracking system for Shopify stores, these two Google Sheets inventory trackers centralize 20 SKUs per brand (Soleil & Co. and Veloce Atelier), KPI summaries, stock status dropdowns, and automated YES/NO reorder alerts.",
             objectives: [
-              "Establish a single source of truth for all active product SKUs and variants.",
-              "Track available stock quantities against defined minimum reorder thresholds.",
-              "Use clear status indicators (In Stock, Low Stock, Restock Needed) for rapid daily review."
+              "Maintain a single source of truth for 20 active SKUs per brand with KPI totals (In Stock, Low Stock, Sold Out, Total Units, Average Price).",
+              "Track available stock quantities against reorder points with clear Reorder Alert flags.",
+              "Keep screenshots readable in 16:10 frames without cropping headers or status columns."
             ],
             workflow: [
-              "Structured standardized columns: SKU ID, Brand/Collection, Product Name, Variant, Stock Qty, Reorder Level, and Status.",
-              "Entered fictional practice catalog records across skincare and apparel items.",
-              "Applied clear status logic and visual hierarchy for fast operational scanning."
+              "Built KPI summary blocks at the top of each sheet for instant stock health scanning.",
+              "Standardized SKU Code, Item Name, Category, Current Stock, Reorder Point, Stock Status, and Reorder Alert columns.",
+              "Captured clean 100% zoom Google Sheets views for thumbnail and Case Study inspection."
             ],
             keySkills: [
-              "SKU Management",
+              "Google Sheets KPI & Alert Setup",
+              "SKU & Variant Organization",
               "Inventory Monitoring",
-              "Spreadsheet & Notion Structuring",
               "Data Accuracy & Verification"
             ],
             mockupType: "inventory",
+            inventoryKpis: [
+              {
+                brand: "Soleil & Co.",
+                skus: "20",
+                inStock: "11",
+                lowStock: "6",
+                soldOut: "3",
+                totalUnits: "432",
+                avgPrice: "$30.53",
+                url: "https://docs.google.com/spreadsheets/d/1drfV46OdxFZtK6cqfROVtMNjGHQGWDmkI84GIsaYLGY/edit"
+              },
+              {
+                brand: "Veloce Atelier",
+                skus: "20",
+                inStock: "12",
+                lowStock: "5",
+                soldOut: "3",
+                totalUnits: "245",
+                avgPrice: "$57.07",
+                url: "https://docs.google.com/spreadsheets/d/1luu_vPWUyhBxGIT4FVVumE_Ri2iKQM9CaUakD8P_mXs/edit"
+              }
+            ],
             spreadsheetRows: [
-              { sku: "SOL-SRM-30ML", product: "Radiance Glow Serum (30ml)", category: "Skincare", stock: 25, threshold: 10, status: "In Stock" },
-              { sku: "SOL-MST-100ML", product: "Calming Facial Mist (100ml)", category: "Skincare", stock: 3, threshold: 10, status: "Low Stock" },
-              { sku: "SOL-MST-50ML", product: "Calming Facial Mist (50ml Travel Size)", category: "Skincare", stock: 0, threshold: 10, status: "Sold Out" },
-              { sku: "VA-TEE-BLK-S", product: "Essential Oversized Black Tee (Size S)", category: "Apparel", stock: 12, threshold: 5, status: "In Stock" },
-              { sku: "VA-TEE-BLK-M", product: "Essential Oversized Black Tee (Size M)", category: "Apparel", stock: 4, threshold: 5, status: "Low Stock" },
-              { sku: "VA-TEE-BLK-L", product: "Essential Oversized Black Tee (Size L)", category: "Apparel", stock: 0, threshold: 5, status: "Sold Out" },
-              { sku: "VA-BLZ-CRM-M", product: "Linen Blazer - Cream (Size M)", category: "Apparel", stock: 5, threshold: 5, status: "Low Stock" }
+              { sku: "SOL-SRM-30ML", product: "Radiance Glow Serum (30ml)", category: "Serums", stock: 25, threshold: 15, status: "In Stock", alert: "NO" },
+              { sku: "SOL-MST-100ML", product: "Calming Facial Mist (100ml)", category: "Mists", stock: 3, threshold: 15, status: "Low Stock", alert: "YES" },
+              { sku: "SOL-MST-50ML", product: "Calming Facial Mist (50ml Travel Size)", category: "Mists", stock: 0, threshold: 10, status: "Sold Out", alert: "YES" },
+              { sku: "SOL-MOI-50ML", product: "Barrier Restore Moisturizer (50ml)", category: "Moisturizers", stock: 42, threshold: 20, status: "In Stock", alert: "NO" },
+              { sku: "VA-TEE-BLK-S", product: "Essential Oversized Black Tee (Size S)", category: "Apparel", stock: 12, threshold: 5, status: "In Stock", alert: "NO" },
+              { sku: "VA-TEE-BLK-M", product: "Essential Oversized Black Tee (Size M)", category: "Apparel", stock: 4, threshold: 5, status: "Low Stock", alert: "YES" },
+              { sku: "VA-TEE-BLK-L", product: "Essential Oversized Black Tee (Size L)", category: "Apparel", stock: 0, threshold: 5, status: "Sold Out", alert: "YES" },
+              { sku: "VA-BLZ-CRM-M", product: "Linen Blazer - Cream (Size M)", category: "Apparel", stock: 5, threshold: 5, status: "Low Stock", alert: "YES" }
             ]
           },
           {
@@ -1185,7 +1227,7 @@
       if (compact) {
         return `
           <div class="space-y-1.5 pt-1">
-            <p class="text-[10px] uppercase tracking-wider text-charcoal-muted font-medium">Notion Workspace Links</p>
+            <p class="text-[10px] uppercase tracking-wider text-charcoal-muted font-medium">Workspace &amp; Sheet Links</p>
             <div class="flex flex-col gap-1.5">
               ${notionLinks.map(link => `
                 <a
@@ -1204,10 +1246,10 @@
       return `
         <div class="p-6 bg-ivory border hairline-dark space-y-3">
           <div class="flex items-center justify-between border-b hairline-dark pb-2">
-            <h4 class="font-serif text-2xl text-espresso">Live Notion Deliverables</h4>
+            <h4 class="font-serif text-2xl text-espresso">Live Deliverables</h4>
             <span class="text-[10px] uppercase tracking-editorial text-beige">Direct Access</span>
           </div>
-          <p class="text-xs text-charcoal-muted">Open the full workspace or tracker directly in Notion:</p>
+          <p class="text-xs text-charcoal-muted">Open the full spreadsheet tracker or workspace directly:</p>
           <div class="flex flex-wrap gap-3 pt-1">
             ${notionLinks.map(link => `
               <a
@@ -1453,6 +1495,11 @@
     }
 
     function renderProjectThumbnailPreview(project) {
+      const useContain = project.thumbnailFit === "contain";
+      const imgFitClass = useContain
+        ? "object-contain bg-white group-hover:scale-105"
+        : "object-cover object-top group-hover:scale-110";
+
       if (Array.isArray(project.previewImages) && project.previewImages.length > 0) {
         if (project.previewImages.length === 1) {
           const img = project.previewImages[0];
@@ -1461,7 +1508,7 @@
               <img
                 src="${escapeHtml(img.src)}"
                 alt="${escapeHtml(img.alt)}"
-                class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
+                class="w-full h-full ${imgFitClass} transition-transform duration-700"
                 onerror="this.parentElement.outerHTML = renderFallbackPreview('${escapeHtml(project.mockupType)}')"
               />
             </div>
@@ -1470,12 +1517,12 @@
         return `
           <div class="my-2 flex-1 grid grid-cols-2 gap-1.5 overflow-hidden">
             ${project.previewImages.slice(0, 2).map(img => `
-              <div class="relative h-full min-h-[84px] overflow-hidden border border-ivory/15 bg-espresso-deep">
+              <div class="relative h-full min-h-[84px] overflow-hidden border border-ivory/15 bg-white">
                 <img
                   src="${escapeHtml(img.src)}"
                   alt="${escapeHtml(img.alt)}"
-                  class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
-                  onerror="this.parentElement.innerHTML = '<div class=\\'p-2 text-[10px] text-beige\\'>${escapeHtml(img.caption)}</div>'"
+                  class="w-full h-full ${imgFitClass} transition-transform duration-700"
+                  onerror="this.parentElement.innerHTML = '<div class=\\'p-2 text-[10px] text-espresso bg-ivory h-full flex items-center\\'>${escapeHtml(img.caption)}</div>'"
                 />
               </div>
             `).join("")}
@@ -1490,17 +1537,17 @@
         return `
           <div class="my-2 border border-ivory/15 bg-espresso-deep/90 p-3.5 space-y-2 group-hover:border-beige/50 transition-colors">
             <div class="flex items-center justify-between text-[10px] text-ivory/60 border-b border-ivory/10 pb-1.5">
-              <span>NOTION &bull; INVENTORY</span>
-              <span class="text-beige">SKU Tracker</span>
+              <span>SHEETS &bull; INVENTORY</span>
+              <span class="text-beige">40 SKUs</span>
             </div>
             <div class="space-y-1.5 text-[10px]">
               <div class="flex justify-between text-ivory/80">
-                <span>SOL-SKN-001-50</span>
-                <span class="text-emerald-300">In Stock (48)</span>
+                <span>Soleil &amp; Co.</span>
+                <span class="text-emerald-300">432 Units</span>
               </div>
               <div class="flex justify-between text-ivory/80">
-                <span>SOL-SKN-002-50</span>
-                <span class="text-amber-300">Low Stock (11)</span>
+                <span>Veloce Atelier</span>
+                <span class="text-amber-300">245 Units</span>
               </div>
             </div>
           </div>
@@ -1552,6 +1599,7 @@
 
       document.getElementById("modal-project-label").textContent = project.label;
       const container = document.getElementById("case-study-content");
+      const useContain = project.thumbnailFit === "contain";
 
       let galleryHtml = "";
       if (Array.isArray(project.previewImages) && project.previewImages.length > 0) {
@@ -1564,15 +1612,18 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               ${project.previewImages.map(img => `
                 <figure class="bg-white border hairline-dark p-3 space-y-2">
-                  <div class="aspect-[16/10] bg-cream overflow-hidden border hairline-dark">
+                  <div class="aspect-[16/10] ${useContain ? "bg-white" : "bg-cream"} overflow-hidden border hairline-dark">
                     <img
                       src="${escapeHtml(img.src)}"
                       alt="${escapeHtml(img.alt)}"
-                      class="w-full h-full object-cover object-top"
+                      class="w-full h-full ${useContain ? "object-contain" : "object-cover object-top"}"
                       onerror="this.parentElement.innerHTML = '<div class=\\'flex items-center justify-center h-full text-xs text-charcoal-muted p-4 text-center\\'>Preview image (${escapeHtml(img.src)}) will appear once uploaded.</div>'"
                     />
                   </div>
-                  <figcaption class="text-xs text-charcoal-muted px-1">${escapeHtml(img.caption)}</figcaption>
+                  <figcaption class="flex items-center justify-between gap-2 text-xs text-charcoal-muted px-1">
+                    <span>${escapeHtml(img.caption)}</span>
+                    ${img.sheetUrl ? `<a href="${escapeHtml(img.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="text-espresso hover:text-beige underline underline-offset-4 shrink-0">Open Sheet &#8599;</a>` : ""}
+                  </figcaption>
                 </figure>
               `).join("")}
             </div>
@@ -1624,22 +1675,63 @@
           </div>
         `;
       } else if (project.mockupType === "inventory" && project.spreadsheetRows) {
+        const kpiCardsHtml = Array.isArray(project.inventoryKpis) && project.inventoryKpis.length > 0 ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            ${project.inventoryKpis.map(kpi => `
+              <div class="bg-white border hairline-dark p-4 space-y-3">
+                <div class="flex items-center justify-between border-b hairline-dark pb-2">
+                  <h5 class="font-serif text-xl text-espresso">${escapeHtml(kpi.brand)} KPI Summary</h5>
+                  ${kpi.url ? `<a href="${escapeHtml(kpi.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-espresso hover:text-beige underline underline-offset-4">Sheet &#8599;</a>` : ""}
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">SKUs</p>
+                    <p class="font-serif text-lg text-espresso">${escapeHtml(kpi.skus)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">In Stock</p>
+                    <p class="font-serif text-lg text-emerald-700">${escapeHtml(kpi.inStock)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Low</p>
+                    <p class="font-serif text-lg text-amber-700">${escapeHtml(kpi.lowStock)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Sold Out</p>
+                    <p class="font-serif text-lg text-rose-700">${escapeHtml(kpi.soldOut)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Units</p>
+                    <p class="font-serif text-lg text-espresso">${escapeHtml(kpi.totalUnits)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Avg</p>
+                    <p class="font-serif text-lg text-espresso">${escapeHtml(kpi.avgPrice)}</p>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
         mockupHtml = `
           <div class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b hairline-dark pb-3">
-              <h4 class="font-serif text-2xl text-espresso">Organized Tracker Preview (Fictional Data)</h4>
-              <span class="text-xs text-charcoal-muted">Product Catalog &amp; Inventory Tracker</span>
+              <h4 class="font-serif text-2xl text-espresso">Organized Tracker Preview (Sample Rows)</h4>
+              <span class="text-xs text-charcoal-muted">20 SKUs per Brand in Google Sheets</span>
             </div>
+            ${kpiCardsHtml}
             <div class="overflow-x-auto border hairline-dark bg-white">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="bg-espresso text-ivory text-[11px] uppercase tracking-wider">
                     <th class="py-3 px-4">SKU Code</th>
-                    <th class="py-3 px-4">Product &amp; Variant</th>
+                    <th class="py-3 px-4">Item Name</th>
                     <th class="py-3 px-4">Category</th>
-                    <th class="py-3 px-4">Stock Qty</th>
-                    <th class="py-3 px-4">Reorder Min</th>
-                    <th class="py-3 px-4">Inventory Status</th>
+                    <th class="py-3 px-4">Current Stock</th>
+                    <th class="py-3 px-4">Reorder Point</th>
+                    <th class="py-3 px-4">Stock Status</th>
+                    <th class="py-3 px-4">Reorder Alert</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-espresso/10">
@@ -1649,6 +1741,9 @@
                       : row.status === "Low Stock"
                         ? "bg-amber-50 text-amber-800 border-amber-200"
                         : "bg-rose-50 text-rose-800 border-rose-200";
+                    const alertClass = row.alert === "YES"
+                      ? "bg-rose-50 text-rose-800 border-rose-200"
+                      : "bg-emerald-50 text-emerald-800 border-emerald-200";
                     return `
                       <tr class="hover:bg-cream/60">
                         <td class="py-3 px-4 font-mono text-xs text-espresso">${escapeHtml(row.sku)}</td>
@@ -1658,6 +1753,9 @@
                         <td class="py-3 px-4 text-charcoal-muted">${escapeHtml(row.threshold)}</td>
                         <td class="py-3 px-4">
                           <span class="inline-block px-2.5 py-0.5 text-[11px] border ${badgeClass}">${escapeHtml(row.status)}</span>
+                        </td>
+                        <td class="py-3 px-4">
+                          <span class="inline-block px-2.5 py-0.5 text-[11px] border ${alertClass}">${escapeHtml(row.alert || "NO")}</span>
                         </td>
                       </tr>
                     `;
