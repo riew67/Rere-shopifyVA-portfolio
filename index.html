@@ -822,13 +822,13 @@
             thumbnailFit: "contain",
             previewImages: [
               {
-                src: "porto-soleil-inventory",
+                src: "porto-soleil-inventory.png",
                 alt: "Soleil & Co. Product Catalog & Inventory Tracker Spreadsheet",
                 caption: "Soleil & Co. • 20 SKUs | 11 In Stock | 6 Low | 3 Sold Out | 432 Units | Avg $30.53",
                 sheetUrl: "https://docs.google.com/spreadsheets/d/1drfV46OdxFZtK6cqfROVtMNjGHQGWDmkI84GIsaYLGY/edit"
               },
               {
-                src: "porto-veloce-inventory",
+                src: "porto-veloce-inventory.png",
                 alt: "Veloce Atelier Product Catalog & Inventory Tracker Spreadsheet",
                 caption: "Veloce Atelier • 20 SKUs | 12 In Stock | 5 Low | 3 Sold Out | 245 Units | Avg $57.07",
                 sheetUrl: "https://docs.google.com/spreadsheets/d/1luu_vPWUyhBxGIT4FVVumE_Ri2iKQM9CaUakD8P_mXs/edit"
@@ -905,10 +905,20 @@
             label: "Self-Initiated Practice Project",
             category: "Fulfillment & Order Logs",
             title: "Shopify Order & Fulfillment Tracker",
-            shortDescription: "An organized logistics & order tracking dashboard monitoring dummy order IDs, customers, ordered items, order totals, courier tracking numbers, and fulfillment statuses.",
-            tools: ["Notion", "Google Sheets", "Order Administration", "Process Tracking"],
+            shortDescription: "Separate Google Sheets package tracking & fulfillment logs for Soleil & Co. (9 orders, $418.00, 66.7% delivered) and Veloce Atelier (9 orders, $728.00, 22.2% delivered) with carrier breakdowns and charts.",
+            tools: ["Google Sheets", "Notion", "Carrier Analytics", "Order Administration"],
+            thumbnailFit: "contain",
             previewImages: [
-              { src: "porto-order-tracker.png", alt: "Shopify Order & Fulfillment Tracker Screenshot", caption: "Order & Fulfillment Tracker Preview" }
+              {
+                src: "porto-soleil-tracking.png",
+                alt: "Soleil & Co. Package Tracking & Fulfillment Log Spreadsheet",
+                caption: "Soleil & Co. • 9 Orders | $418.00 | 66.7% Delivered | 0 Pending"
+              },
+              {
+                src: "porto-veloce-tracking.png",
+                alt: "Veloce Atelier Package Tracking & Fulfillment Log Spreadsheet",
+                caption: "Veloce Atelier • 9 Orders | $728.00 | 22.2% Delivered | 3 Pending"
+              }
             ],
             notionLinks: [
               {
@@ -916,28 +926,45 @@
                 url: "https://app.notion.com/p/Package-Tracking-Logistics-Dashboard-411c6e19f42e8060badac42dac7a0c80?source=copy_link"
               }
             ],
-            overview: "This self-initiated practice project simulates a daily order and package management log used to monitor incoming customer orders, order values, shipping carriers, and tracking statuses across fulfillment stages—reducing missed shipments and simplifying status updates.",
+            overview: "This self-initiated practice project separates order fulfillment logs by brand—Soleil & Co. and Veloce Atelier—to monitor order totals, delivery rates, carrier performance (USPS, UPS, DHL Express, FedEx), tracking links, and visual charts.",
             objectives: [
-              "Maintain a clear log of fictional orders with unique Order IDs and customer details.",
-              "Link each order accurately to product names, quantities, and total prices.",
-              "Track shipping carriers, tracking numbers, and fulfillment stages across Delivered, In Transit, and Unfulfilled."
+              "Track brand-level KPIs (Total Orders, Total Order Value, Delivered Rate, Pending/Unfulfilled).",
+              "Log order IDs, dates, customers, quantities, carriers, tracking numbers, and fulfillment statuses.",
+              "Present both brand sheets side-by-side in a clean 16:10 preview without cropping headers."
             ],
             workflow: [
-              "Built a structured order tracking sheet with Order ID, Customer Name, Product Name, QTY, Total Price, Carrier, Tracking Number, and Fulfillment Status.",
-              "Populated realistic dummy order scenarios covering multiple shipping carriers and fulfillment stages.",
-              "Summarized order counts and total order value by fulfillment status for quick operational checks."
+              "Structured separate order logs and KPI summaries for Soleil & Co. ($418.00) and Veloce Atelier ($728.00).",
+              "Added Fulfillment Status Breakdown and Carrier Performance Breakdown tables with bar charts.",
+              "Captured full-width spreadsheet screenshots for thumbnail and Case Study review."
             ],
             keySkills: [
               "Order Status Tracking",
-              "Structured Data Entry",
-              "Attention to Detail",
+              "Carrier Performance Reporting",
+              "Google Sheets Charts & KPIs",
               "Operational Record Keeping"
             ],
             mockupType: "orders",
+            orderKpis: [
+              {
+                brand: "Soleil & Co.",
+                orders: "9",
+                totalValue: "$418.00",
+                deliveredRate: "66.7%",
+                pending: "0"
+              },
+              {
+                brand: "Veloce Atelier",
+                orders: "9",
+                totalValue: "$728.00",
+                deliveredRate: "22.2%",
+                pending: "3"
+              }
+            ],
             orderRows: [
-              { orderId: "#VA-1001", customer: "Sarah Jenkins", item: "Radiance Glow Serum", qty: 2, totalPrice: "$64.00", carrier: "DHL Express", status: "Delivered", tracking: "9823410521" },
-              { orderId: "#VA-1002", customer: "Michael Chen", item: "Calming Facial Mist", qty: 1, totalPrice: "$22.00", carrier: "USPS", status: "In Transit", tracking: "9400111202003" },
-              { orderId: "#VA-1003", customer: "Emma Watson", item: "Black Graphic Tee", qty: 1, totalPrice: "$45.00", carrier: "FedEx", status: "Unfulfilled", tracking: "78123901239" }
+              { orderId: "#VA-1001", customer: "Sarah Jenkins (Soleil)", item: "Radiance Glow Vitamin C Serum", qty: 2, totalPrice: "$76.00", carrier: "DHL Express", status: "Delivered", tracking: "9823410521" },
+              { orderId: "#VA-1002", customer: "Michael Chen (Soleil)", item: "Calming Facial Mist", qty: 1, totalPrice: "$22.00", carrier: "USPS", status: "In Transit", tracking: "9400111202003" },
+              { orderId: "#VA-1003", customer: "Emma Watson (Veloce)", item: "Veloce Essential Oversized Black Tee", qty: 1, totalPrice: "$35.00", carrier: "FedEx", status: "Unfulfilled", tracking: "78123901239" },
+              { orderId: "#VA-1006", customer: "Liam O'Connor (Veloce)", item: "Heavyweight French Terry Zip Hoodie", qty: 1, totalPrice: "$78.00", carrier: "USPS", status: "Delivered", tracking: "9400111202558" }
             ]
           },
           {
@@ -1576,17 +1603,17 @@
       return `
         <div class="my-2 border border-ivory/15 bg-espresso-deep/90 p-3.5 space-y-2 group-hover:border-beige/50 transition-colors">
           <div class="flex items-center justify-between text-[10px] text-ivory/60 border-b border-ivory/10 pb-1.5">
-            <span>NOTION &bull; LOGISTICS</span>
-            <span class="text-beige">3 Orders &bull; $131.00</span>
+            <span>SHEETS &bull; LOGISTICS</span>
+            <span class="text-beige">18 Orders &bull; $1,146.00</span>
           </div>
           <div class="space-y-1.5 text-[10px]">
             <div class="flex justify-between text-ivory/80">
-              <span>#VA-1001 &bull; Sarah Jenkins</span>
-              <span class="text-emerald-300">Delivered</span>
+              <span>Soleil &amp; Co.</span>
+              <span class="text-emerald-300">$418.00</span>
             </div>
             <div class="flex justify-between text-ivory/80">
-              <span>#VA-1002 &bull; Michael Chen</span>
-              <span class="text-sky-300">In Transit</span>
+              <span>Veloce Atelier</span>
+              <span class="text-sky-300">$728.00</span>
             </div>
           </div>
         </div>
@@ -1766,12 +1793,44 @@
           </div>
         `;
       } else if (project.mockupType === "orders" && project.orderRows) {
+        const orderKpiHtml = Array.isArray(project.orderKpis) && project.orderKpis.length > 0 ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            ${project.orderKpis.map(kpi => `
+              <div class="bg-white border hairline-dark p-4 space-y-3">
+                <div class="flex items-center justify-between border-b hairline-dark pb-2">
+                  <h5 class="font-serif text-xl text-espresso">${escapeHtml(kpi.brand)} Fulfillment KPIs</h5>
+                  <span class="text-[10px] uppercase tracking-wider text-beige">Google Sheets</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Orders</p>
+                    <p class="font-serif text-lg text-espresso">${escapeHtml(kpi.orders)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Value</p>
+                    <p class="font-serif text-lg text-espresso">${escapeHtml(kpi.totalValue)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Delivered</p>
+                    <p class="font-serif text-lg text-emerald-700">${escapeHtml(kpi.deliveredRate)}</p>
+                  </div>
+                  <div class="bg-cream p-2 border hairline-dark">
+                    <p class="text-[10px] uppercase text-charcoal-muted">Pending</p>
+                    <p class="font-serif text-lg text-amber-700">${escapeHtml(kpi.pending)}</p>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
         mockupHtml = `
           <div class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b hairline-dark pb-3">
-              <h4 class="font-serif text-2xl text-espresso">Order &amp; Logistics Preview (Dummy Records)</h4>
-              <span class="text-xs text-charcoal-muted">Total Summary: 3 Orders &bull; $131.00</span>
+              <h4 class="font-serif text-2xl text-espresso">Order &amp; Logistics Preview (Sample Records)</h4>
+              <span class="text-xs text-charcoal-muted">Combined: 18 Orders &bull; $1,146.00</span>
             </div>
+            ${orderKpiHtml}
             <div class="overflow-x-auto border hairline-dark bg-white">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
