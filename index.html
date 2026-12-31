@@ -1435,7 +1435,58 @@
           <p class="text-sm text-ivory/75 leading-relaxed font-light">${escapeHtml(m.description)}</p>
         </div>
       `).join("");
+(() => {
+        const els = metricsGrid.querySelectorAll(".stat-number");
+        if (!els.length) return;
 
+        const parseMetric = (raw) => {
+          const str = String(raw || "").trim();
+          const hasPercent = str.includes("%");
+          const num = parseFloat(str.replace(/[^0-9.]/g, ""));
+          const decMatch = str.match(/\.(\d+)/);
+          return {
+            target: Number.isFinite(num) ? num : 0,
+            suffix: hasPercent ? "%" : "",
+            decimals: decMatch ? decMatch[1].length : 0,
+          };
+        };
+
+        const formatVal = (val, decimals) =>
+          val.toLocaleString("en-US", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          });
+
+        const runCount = (el) => {
+          const { target, suffix, decimals } = parseMetric(el.dataset.raw);
+          const duration = 950;
+          const start = performance.now();
+          el.style.fontVariantNumeric = "tabular-nums";
+
+          const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            el.textContent = `${formatVal(target * eased, decimals)}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = `${formatVal(target, decimals)}${suffix}`;
+          };
+
+          requestAnimationFrame(tick);
+        };
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              runCount(entry.target);
+              io.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        els.forEach((el) => io.observe(el));
+      })();
       document.getElementById("about-title").textContent = about.title;
       document.getElementById("about-caption-role").textContent = personal.role;
       const aboutImg = document.getElementById("about-portrait");
