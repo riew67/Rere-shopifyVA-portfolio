@@ -1427,17 +1427,21 @@
       document.getElementById("experience-title").textContent = experience.title;
       document.getElementById("experience-role").textContent = experience.position;
       document.getElementById("experience-summary").textContent = experience.summary;
-      const metricsGrid = document.getElementById("experience-metrics-grid");
+const metricsGrid = document.getElementById("experience-metrics-grid");
       metricsGrid.innerHTML = experience.metrics.map((m, idx) => `
         <div style="transition-delay: ${idx * 120}ms" class="stagger-card p-8 sm:p-10 space-y-4 hover:bg-espresso-deep/50">
           <p class="text-[11px] uppercase tracking-editorial text-beige">${escapeHtml(m.label)}</p>
-          <p class="font-serif text-5xl sm:text-6xl text-ivory font-normal tracking-tight">${escapeHtml(m.value)}</p>
+          <p class="font-serif text-5xl sm:text-6xl text-ivory font-normal tracking-tight stat-number" data-raw="${escapeHtml(m.value)}">${escapeHtml(m.value)}</p>
           <p class="text-sm text-ivory/75 leading-relaxed font-light">${escapeHtml(m.description)}</p>
         </div>
       `).join("");
-(() => {
-        const els = metricsGrid.querySelectorAll(".stat-number");
+
+      (() => {
+        const els = Array.from(metricsGrid.querySelectorAll(".stat-number"));
         if (!els.length) return;
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const done = new WeakSet();
 
         const parseMetric = (raw) => {
           const str = String(raw || "").trim();
@@ -1458,10 +1462,20 @@
           });
 
         const runCount = (el) => {
-          const { target, suffix, decimals } = parseMetric(el.dataset.raw);
+          if (done.has(el)) return;
+          done.add(el);
+
+          const { target, suffix, decimals } = parseMetric(el.dataset.raw || el.textContent);
+          el.style.fontVariantNumeric = "tabular-nums";
+
+          if (reduceMotion) {
+            el.textContent = `${formatVal(target, decimals)}${suffix}`;
+            return;
+          }
+
           const duration = 950;
           const start = performance.now();
-          el.style.fontVariantNumeric = "tabular-nums";
+          el.textContent = `${formatVal(0, decimals)}${suffix}`;
 
           const tick = (now) => {
             const p = Math.min((now - start) / duration, 1);
@@ -1482,7 +1496,7 @@
               io.unobserve(entry.target);
             });
           },
-          { threshold: 0.35 }
+          { threshold: 0.2 }
         );
 
         els.forEach((el) => io.observe(el));
