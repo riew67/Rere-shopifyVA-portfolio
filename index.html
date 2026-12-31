@@ -188,6 +188,19 @@
       background: linear-gradient(165deg, #C6AE91 0%, #B69A79 55%, #9B7F5E 100%);
     }
 
+    @keyframes editorialMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: editorialMarquee 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -318,6 +331,18 @@
       </div>
     </section>
 
+    <div class="marquee-wrap overflow-hidden bg-espresso-deep border-y hairline-light py-3 text-ivory/80">
+      <div class="marquee-track whitespace-nowrap text-[11px] uppercase tracking-editorial">
+        <span class="mx-6 text-beige">&#9670; Shopify Product Catalogs</span>
+        <span class="mx-6">SKU &amp; Reorder Tracking</span>
+        <span class="mx-6 text-beige">&#9670; Basic On-Page SEO</span>
+        <span class="mx-6">Soleil &amp; Co. &bull; Veloce Atelier</span>
+        <span class="mx-6 text-beige">&#9670; Shopify Product Catalogs</span>
+        <span class="mx-6">SKU &amp; Reorder Tracking</span>
+        <span class="mx-6 text-beige">&#9670; Basic On-Page SEO</span>
+        <span class="mx-6">Soleil &amp; Co. &bull; Veloce Atelier</span>
+      </div>
+    </div>
     <!-- ===================================================================== -->
     <!-- SECTION 02: SERVICES (Soft Cream #F7F3EC)                             -->
     <!-- ===================================================================== -->
@@ -333,7 +358,7 @@
           </p>
         </div>
 
-        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-6 gap-6 sm:gap-8"></div>
       </div>
     </section>
 
@@ -1313,9 +1338,15 @@
 
       document.getElementById("services-title").textContent = servicesSection.title;
       const servicesGrid = document.getElementById("services-grid");
+      const bentoSpans = [
+        "md:col-span-4",
+        "md:col-span-2",
+        "md:col-span-3",
+        "md:col-span-3",
+        "md:col-span-6"
+      ];
       servicesGrid.innerHTML = servicesSection.items.map((service, idx) => `
-        <article style="transition-delay: ${idx * 100}ms" class="stagger-card bg-ivory/75 border hairline-dark p-7 sm:p-9 hover:bg-ivory hover:border-espresso/35 flex flex-col justify-between group">
-          <div>
+<article style="transition-delay: ${idx * 100}ms" class="stagger-card ${bentoSpans[idx] || "md:col-span-3"} bg-ivory/75 border hairline-dark p-7 sm:p-9 hover:bg-ivory hover:border-espresso/35 flex flex-col justify-between group">          <div>
             <div class="flex items-center justify-between mb-6">
               <div class="w-12 h-12 bg-cream border hairline-dark flex items-center justify-center group-hover:border-beige group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                 ${serviceIcons[service.icon] || serviceIcons.catalog}
